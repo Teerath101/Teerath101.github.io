@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study: Automating IT control checks at RBC — Teerath Sondh</title>
+<meta name="description" content="How 45+ automated control rules replaced manual IT control assessments across 3,600+ applications.">
+<meta property="og:title" content="Case study: Automating IT control checks at RBC — Teerath Sondh">
+<meta property="og:description" content="How 45+ automated control rules replaced manual IT control assessments across 3,600+ applications.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F6F8}
+a{color:#0F1720;text-decoration:none}a:hover{color:#0F1720;text-decoration:underline}
+section[id]{scroll-margin-top:80px}
+[hidden]{display:none!important}
+@media (max-width:720px){header[data-site]{height:auto!important}header[data-site] nav>div{gap:8px 16px!important;font-size:12px!important}#top{margin-top:0!important}}
+</style>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #0F1720; background: #F5F6F8; width: 100%">
+
+<!-- NAV -->
+<header data-site style="border-bottom: 1px solid #DDE1E7; background: #FFFFFF">
+<nav style="max-width: 1200px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="index.html" style="display: flex; align-items: center; gap: 12px; color: #0F1720">
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; border: 5px solid #0F1720; box-sizing: border-box; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px">TS</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px">Teerath Sondh</span>
+</a>
+<a href="index.html" style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: #0F1720">
+<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M15 9H3M8 4L3 9l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+Back to the route</a>
+</nav>
+</header>
+
+<!-- Mini route strip -->
+<div style="background: #FFFFFF; border-bottom: 1px solid #DDE1E7">
+<div style="max-width: 1200px; margin: 0 auto; padding: 18px 32px; overflow-x: auto">
+<div style="min-width: 640px; display: flex; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #4A5565">
+<span style="width: 12px; height: 12px; border-radius: 50%; border: 3px solid #0F1720; box-sizing: border-box; flex: none"></span>
+<span style="flex: 1; height: 5px; background: #334155"></span>
+<span style="width: 12px; height: 12px; border-radius: 50%; border: 3px solid #0F1720; box-sizing: border-box; flex: none"></span>
+<span style="flex: 1; height: 5px; background: #334155"></span>
+<span style="width: 12px; height: 12px; border-radius: 50%; border: 3px solid #0F1720; box-sizing: border-box; flex: none"></span>
+<span style="flex: 1; height: 5px; background: #334155"></span>
+<span style="width: 12px; height: 12px; border-radius: 50%; border: 3px solid #0F1720; box-sizing: border-box; flex: none"></span>
+<span style="flex: 1; height: 5px; background: #334155"></span>
+<span style="width: 20px; height: 20px; border-radius: 50%; border: 4px solid #0F1720; background: #334155; box-sizing: border-box; flex: none"></span>
+<span style="margin-left: 12px; color: #334155; font-weight: 500">YOU ARE HERE · STOP 04</span>
+</div>
+</div>
+</div>
+
+<!-- HERO -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 56px">
+<p style="margin: 0 0 18px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #334155; font-weight: 500">STOP 04 · DATA LINE · 2026</p>
+<h1 style="margin: 0; max-width: 900px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 56px; line-height: 1.05; letter-spacing: -0.02em">Automating IT control checks across 3,600+ applications</h1>
+<div style="margin-top: 28px; display: flex; flex-wrap: wrap; gap: 10px 28px; font-size: 16px; color: #333D4B">
+<span><b style="color: #0F1720">RBC</b> · Global IT Risk Transformation</span>
+<span>Business Analyst, contract</span>
+<span>Product Owner duties for the metrics team</span>
+</div>
+
+<div style="margin-top: 48px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+<div style="padding: 24px; border-radius: 16px; background: #FFFFFF; border: 1px solid #DDE1E7">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px">45+</p>
+<p style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #4A5565">automated control rules, each traced to a risk, a control and a standard</p>
+</div>
+<div style="padding: 24px; border-radius: 16px; background: #FFFFFF; border: 1px solid #DDE1E7">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px">4 weeks</p>
+<p style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #4A5565">to an MVP that replaced manual Tableau reporting</p>
+</div>
+<div style="padding: 24px; border-radius: 16px; background: #FFFFFF; border: 1px solid #DDE1E7">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px">23+</p>
+<p style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #4A5565">source systems in a Snowflake data lake</p>
+</div>
+<div style="padding: 24px; border-radius: 16px; background: #0F1720; color: #FFFFFF">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px">20% → 100%</p>
+<p style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #C9D1DC">coverage target: from manual spot checks to every in-scope app</p>
+</div>
+</div>
+</section>
+
+<!-- PROBLEM -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 24px 32px 64px; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 1 1 340px; min-width: 0">
+<p style="margin: 0 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #4A5565">THE GAP</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 32px; line-height: 1.15">Control checks were manual, and reached only a fifth of the estate.</h2>
+</div>
+<div style="flex: 2 1 520px; min-width: 0; font-size: 17px; line-height: 1.7; color: #333D4B">
+<p style="margin: 0">IT control assessments were point-in-time and done by hand. They covered about 20% of a 3,600+ application estate, and the metrics leadership saw were assembled manually in Tableau.</p>
+<p style="margin: 16px 0 0">The bank was building a platform to check every in-scope application automatically, every day. My team owned the metrics: turning each control into a rule a machine could run, and making sure the numbers it produced were right.</p>
+</div>
+</section>
+
+<!-- HOW A RULE WORKS -->
+<section style="background: #FFFFFF; border-top: 1px solid #DDE1E7; border-bottom: 1px solid #DDE1E7">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 32px">
+<p style="margin: 0 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #4A5565">HOW A RULE WORKS</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 32px">From raw data to an executive dashboard</h2>
+<div style="margin-top: 40px; overflow-x: auto">
+<div style="min-width: 980px; display: flex; align-items: stretch; gap: 0">
+<div style="flex: 1; padding: 18px; border-radius: 12px; border: 2px solid #DDE1E7; background: #F5F6F8"><p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #4A5565">01</p><p style="margin: 6px 0 0; font-weight: 600; font-size: 15px">Source systems</p><p style="margin: 4px 0 0; font-size: 13px; color: #4A5565">Access, inventory, change, vulnerability scans</p></div>
+<div style="width: 36px; display: flex; align-items: center; justify-content: center; flex: none"><svg width="24" height="14" viewBox="0 0 24 14" aria-hidden="true"><path d="M1 7h20M15 1l6 6-6 6" fill="none" stroke="#334155" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+<div style="flex: 1; padding: 18px; border-radius: 12px; border: 2px solid #DDE1E7; background: #F5F6F8"><p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #4A5565">02</p><p style="margin: 6px 0 0; font-weight: 600; font-size: 15px">Snowflake</p><p style="margin: 4px 0 0; font-size: 13px; color: #4A5565">Daily loads into the data lake</p></div>
+<div style="width: 36px; display: flex; align-items: center; justify-content: center; flex: none"><svg width="24" height="14" viewBox="0 0 24 14" aria-hidden="true"><path d="M1 7h20M15 1l6 6-6 6" fill="none" stroke="#334155" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+<div style="flex: 1; padding: 18px; border-radius: 12px; border: 2px solid #334155; background: #E7E8EB"><p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #334155">03 · MY WORK</p><p style="margin: 6px 0 0; font-weight: 600; font-size: 15px">SQL connector</p><p style="margin: 4px 0 0; font-size: 13px; color: #333D4B">Joins, CTEs, window functions</p></div>
+<div style="width: 36px; display: flex; align-items: center; justify-content: center; flex: none"><svg width="24" height="14" viewBox="0 0 24 14" aria-hidden="true"><path d="M1 7h20M15 1l6 6-6 6" fill="none" stroke="#334155" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+<div style="flex: 1.3; padding: 18px; border-radius: 12px; border: 2px solid #334155; background: #E7E8EB"><p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #334155">04 · MY WORK</p><p style="margin: 6px 0 0; font-weight: 600; font-size: 15px">YAML rule</p><p style="margin: 4px 0 0; font-size: 13px; color: #333D4B">Population → logic → metrics → summary</p></div>
+<div style="width: 36px; display: flex; align-items: center; justify-content: center; flex: none"><svg width="24" height="14" viewBox="0 0 24 14" aria-hidden="true"><path d="M1 7h20M15 1l6 6-6 6" fill="none" stroke="#334155" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+<div style="flex: 1; padding: 18px; border-radius: 12px; border: 2px solid #334155; background: #E7E8EB"><p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #334155">05 · MY WORK</p><p style="margin: 6px 0 0; font-weight: 600; font-size: 15px">Verification</p><p style="margin: 4px 0 0; font-size: 13px; color: #333D4B">Independent SQL must match</p></div>
+<div style="width: 36px; display: flex; align-items: center; justify-content: center; flex: none"><svg width="24" height="14" viewBox="0 0 24 14" aria-hidden="true"><path d="M1 7h20M15 1l6 6-6 6" fill="none" stroke="#334155" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></div>
+<div style="flex: 1; padding: 18px; border-radius: 12px; border: 2px solid #0F1720; background: #0F1720; color: #FFFFFF"><p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #A9B3C1">06</p><p style="margin: 6px 0 0; font-weight: 600; font-size: 15px">Dashboard</p><p style="margin: 4px 0 0; font-size: 13px; color: #C9D1DC">Pass/fail per app, KRIs, drill-down</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- STORIES -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 80px 32px">
+<p style="margin: 0 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #4A5565">FOUR STORIES FROM THIS STOP</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px; line-height: 1.1">What I did, and what came of it</h2>
+
+<div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 20px">
+
+<article style="padding: 32px; border-radius: 18px; background: #FFFFFF; border: 1px solid #DDE1E7; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px"><span style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: #334155; color: #FFFFFF; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px">1</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #4A5565">REQUIREMENTS → RULES</span></div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.25">Turning control owners' requirements into 45+ automated rules</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #333D4B"><b style="color: #0F1720">Situation.</b> Each control owner described their control in business language. The engine needed exact, testable logic.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #333D4B"><b style="color: #0F1720">What I did.</b> For each control I worked with the owner to pin down three things: which assets are in scope, what evidence proves the control works, and what counts as pass or fail. I found that evidence in Snowflake, agreed Green/Amber/Red thresholds, and built the rule in YAML with SQL connectors, traced to a standard such as OSFI, NIST, COBIT or ISO. When an owner disagreed, I showed what the data said and pointed to the standard.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #333D4B"><b style="color: #0F1720">Result.</b> 45+ rules an auditor can follow end to end. Building them with AI coding agents cut delivery from weeks to days, and became the team's standard way of working.</p>
+</article>
+
+<article style="padding: 32px; border-radius: 18px; background: #FFFFFF; border: 1px solid #DDE1E7; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px"><span style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: #334155; color: #FFFFFF; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px">2</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #4A5565">DATA QUALITY</span></div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.25">Catching join and duplicate defects before release</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #333D4B"><b style="color: #0F1720">Situation.</b> In IT risk, a wrong number is worse than no number. A rule can run perfectly and still be wrong if a join multiplies rows or a filter is missing.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #333D4B"><b style="color: #0F1720">What I did.</b> Before any rule went live, I wrote my own query that answered the same question a different way. Its count had to match what the engine stored. I tested the edge cases too: apps listed twice, decommissioned apps, nulls and subsidiaries with partial data.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #333D4B"><b style="color: #0F1720">Result.</b> One network-security rule came back with a failure rate so high it looked like a bug. I checked it with the domain owner and separated real gaps from measurement problems. When it went live, it became one of the most-discussed metrics at the executive level.</p>
+</article>
+
+<article style="padding: 32px; border-radius: 18px; background: #FFFFFF; border: 1px solid #DDE1E7; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px"><span style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: #334155; color: #FFFFFF; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px">3</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #4A5565">PRIORITIZATION</span></div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.25">A four-week MVP that replaced manual Tableau reporting</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #333D4B"><b style="color: #0F1720">Situation.</b> Executive funding for the platform depended on proving it worked, quickly. We had three sprints.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #333D4B"><b style="color: #0F1720">What I did.</b> We picked the feeds behind the metrics executives and regulators used most, and started with 12 rules. Regional reporting, commentary, non-KRI metrics and the advanced AI features waited. I mapped the Tableau metrics into the rules format, validated the data coming into Snowflake and supported UAT sign-off.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #333D4B"><b style="color: #0F1720">Result.</b> All three success criteria met in four weeks, which kept executive sponsorship and funding in place. An MVP's job isn't to be complete. It's to earn the next round of trust.</p>
+</article>
+
+<article style="padding: 32px; border-radius: 18px; background: #FFFFFF; border: 1px solid #DDE1E7; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: center; gap: 12px"><span style="display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: #334155; color: #FFFFFF; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 15px">4</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #4A5565">PROBLEM-SOLVING</span></div>
+<h3 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px; line-height: 1.25">A data-model workaround for many-to-one rules</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #333D4B"><b style="color: #0F1720">Situation.</b> The engine checks one record at a time. One KRI mapped several application codes to a single key, so the engine couldn't group or count them.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #333D4B"><b style="color: #0F1720">What I did.</b> Instead of waiting for an engine change, I reshaped the data first. In the SQL connector I grouped the codes with CTEs, counted the key with COUNT(DISTINCT), and added a derived column the rule could test as a simple pass or fail. Where SQL alone couldn't fix it, I worked with engineering on data-model changes.</p>
+<p style="margin: 0; font-size: 15px; line-height: 1.65; color: #B83B08"><b>Result.</b> [RESULT TO CONFIRM]</p>
+</article>
+
+</div>
+</section>
+
+<!-- TOOLS -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 0 32px 72px">
+<div style="padding: 32px; border-radius: 18px; background: #FFFFFF; border: 1px solid #DDE1E7; display: flex; flex-wrap: wrap; gap: 24px; align-items: center">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #4A5565; flex: none">TOOLS AT THIS STOP</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; font-weight: 500">
+<span style="padding: 8px 12px; border-radius: 8px; background: #F5F6F8">Snowflake SQL</span>
+<span style="padding: 8px 12px; border-radius: 8px; background: #F5F6F8">PostgreSQL</span>
+<span style="padding: 8px 12px; border-radius: 8px; background: #F5F6F8">YAML</span>
+<span style="padding: 8px 12px; border-radius: 8px; background: #F5F6F8">Python rules engine</span>
+<span style="padding: 8px 12px; border-radius: 8px; background: #F5F6F8">GitHub Actions</span>
+<span style="padding: 8px 12px; border-radius: 8px; background: #F5F6F8">Airflow</span>
+<span style="padding: 8px 12px; border-radius: 8px; background: #F5F6F8">Postman</span>
+<span style="padding: 8px 12px; border-radius: 8px; background: #F5F6F8">Jira · Confluence</span>
+<span style="padding: 8px 12px; border-radius: 8px; background: #F5F6F8">Claude Code</span>
+</div>
+</div>
+<p style="margin: 20px 0 0; font-size: 13px; line-height: 1.6; color: #4A5565">The wider platform is projected to save about $2M and 20,000+ assessment hours a year. That's a platform-level projection, not a result of my work alone. Internal system names, rule IDs and data are left out.</p>
+</section>
+
+<!-- NEXT / PREV -->
+<section style="border-top: 1px solid #DDE1E7; background: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 32px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
+<div>
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A5565">PREVIOUS STOP · 03</p>
+<p style="margin: 6px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; color: #6B7482">TD Securities · case study coming</p>
+</div>
+<a href="index.html" style="display: flex; align-items: center; gap: 12px; padding: 16px 22px; border-radius: 999px; background: #0F1720; color: #FFFFFF; font-weight: 600; font-size: 15px">
+<span style="width: 16px; height: 16px; border-radius: 50%; border: 3px dashed #A3ACB9; box-sizing: border-box"></span>
+Next stop: your team?</a>
+</div>
+</section>
+
+</div>
+
+</body>
+</html>

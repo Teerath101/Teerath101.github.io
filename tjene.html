@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Case study: Automating vendor invoicing — Teerath Sondh</title>
+<meta name="description" content="How a self-service invoice workflow in IBM TRIRIGA replaced a shared email inbox.">
+<meta property="og:title" content="Case study: Automating vendor invoicing — Teerath Sondh">
+<meta property="og:description" content="How a self-service invoice workflow in IBM TRIRIGA replaced a shared email inbox.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500&amp;family=Space+Grotesk:wght@500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F6F8}
+a{color:#0F1720;text-decoration:none}a:hover{color:#0F1720;text-decoration:underline}
+abbr{text-decoration:underline dotted #4A5565;text-underline-offset:3px;cursor:help}
+section[id]{scroll-margin-top:80px}
+[hidden]{display:none!important}
+@media (max-width:720px){header[data-site]{height:auto!important}header[data-site] nav>div{gap:8px 16px!important;font-size:12px!important}#top{margin-top:0!important}}
+</style>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #0F1720; background: #F5F6F8; width: 100%">
+
+<!-- NAV -->
+<header data-site style="border-bottom: 1px solid #DDE1E7; background: #FFFFFF">
+<nav style="max-width: 1200px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="index.html" style="display: flex; align-items: center; gap: 12px; color: #0F1720">
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; border: 5px solid #0F1720; box-sizing: border-box; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 13px">TS</span>
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px">Teerath Sondh</span>
+</a>
+<a href="index.html" style="display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; color: #0F1720">
+<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M15 9H3M8 4L3 9l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+Back to the route</a>
+</nav>
+</header>
+
+<!-- Mini route strip -->
+<div style="background: #FFFFFF; border-bottom: 1px solid #DDE1E7">
+<div style="max-width: 1200px; margin: 0 auto; padding: 18px 32px; overflow-x: auto">
+<div style="min-width: 640px; display: flex; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #4A5565">
+<span style="width: 12px; height: 12px; border-radius: 50%; border: 3px solid #0F1720; box-sizing: border-box; flex: none"></span>
+<span style="flex: 1; height: 5px; background: #334155"></span>
+<span style="width: 28px; height: 20px; border-radius: 10px; border: 4px solid #0F1720; background: #334155; box-sizing: border-box; flex: none"></span>
+<span style="flex: 1; height: 5px; background: #334155"></span>
+<span style="width: 12px; height: 12px; border-radius: 50%; border: 3px solid #0F1720; box-sizing: border-box; flex: none"></span>
+<span style="flex: 1; height: 5px; background: #334155"></span>
+<span style="width: 12px; height: 12px; border-radius: 50%; border: 3px solid #0F1720; box-sizing: border-box; flex: none"></span>
+<span style="flex: 1; height: 5px; background: #334155"></span>
+<span style="width: 12px; height: 12px; border-radius: 50%; border: 3px solid #0F1720; box-sizing: border-box; flex: none"></span>
+<span style="margin-left: 12px; color: #334155; font-weight: 500">YOU ARE HERE · STOP 01</span>
+</div>
+</div>
+</div>
+
+<!-- ============ LAYER 1: THE 60-SECOND READ ============ -->
+
+<!-- HERO + SUMMARY -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 48px">
+<p style="margin: 0 0 18px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #334155; font-weight: 500">STOP 01 · TJENE CONSULTING · CLIENT: TD BANK REAL ESTATE · 2023</p>
+<h1 style="margin: 0; max-width: 960px; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 56px; line-height: 1.05; letter-spacing: -0.02em">Getting vendor invoices out of a shared inbox</h1>
+<p style="margin: 20px 0 0; max-width: 760px; font-size: 19px; line-height: 1.6; color: #333D4B">How I designed, built and tested a self-service invoice workflow for the contractors who build and renovate the bank's branches.</p>
+
+<div style="margin-top: 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px">
+<div style="padding: 24px; border-radius: 16px; background: #FFFFFF; border: 1px solid #DDE1E7">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #4A5565">THE PROBLEM</p>
+<p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #333D4B">Contractors emailed invoices to one shared inbox. Nothing was checked, nothing was tracked, and staff retyped every invoice.</p>
+</div>
+<div style="padding: 24px; border-radius: 16px; background: #FFFFFF; border: 1px solid #DDE1E7">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #4A5565">WHAT I BUILT</p>
+<p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #333D4B">An online form where vendors submit invoices against a <abbr title="Purchase order: the bank's approved order to a vendor, with a fixed dollar amount">PO</abbr>, with 7 automatic checks and routing to the right reviewer.</p>
+</div>
+<div style="padding: 24px; border-radius: 16px; background: #FFFFFF; border: 1px solid #DDE1E7">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #4A5565">THE RESULT</p>
+<p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #333D4B">Every invoice is checked before a person sees it, and tracked from submission to payment. The business signed off in June 2023.</p>
+</div>
+<div style="padding: 24px; border-radius: 16px; background: #0F1720; color: #FFFFFF">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #A9B3C1">MY ROLE</p>
+<p style="margin: 10px 0 0; font-size: 15px; line-height: 1.6; color: #E4E8EE">Analyst and builder. I gathered requirements, designed the flow, configured it and ran user testing.</p>
+</div>
+</div>
+
+<p style="margin: 20px 0 0; font-size: 14px; line-height: 1.6; color: #4A5565">Built in <abbr title="IBM TRIRIGA: the software the bank uses to manage its buildings, leases and construction projects">IBM TRIRIGA</abbr>, the bank's system for managing buildings and construction projects. Hover over any dotted word for a plain-English meaning.</p>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section style="background: #FFFFFF; border-top: 1px solid #DDE1E7; border-bottom: 1px solid #DDE1E7">
+<div style="max-width: 1200px; margin: 0 auto; padding: 64px 32px">
+<p style="margin: 0 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #4A5565">BEFORE AND AFTER</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 32px; line-height: 1.15">What happened to one invoice</h2>
+
+<div style="margin-top: 36px; display: flex; flex-wrap: wrap; gap: 24px">
+
+<!-- Before -->
+<div style="flex: 1 1 440px; min-width: 0; padding: 28px; border-radius: 16px; background: #F5F6F8; border: 2px dashed #B9C0CA">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; color: #4A5565">Before · email</p>
+<div style="margin-top: 20px; display: flex; flex-direction: column; align-items: stretch">
+<div style="padding: 14px 16px; border-radius: 10px; background: #FFFFFF; border: 1px solid #DDE1E7; font-size: 15px">Contractor emails a PDF invoice</div>
+<div style="height: 22px; display: flex; justify-content: center"><span style="width: 2px; background: #B9C0CA"></span></div>
+<div style="padding: 14px 16px; border-radius: 10px; background: #FFFFFF; border: 1px solid #DDE1E7; font-size: 15px">It lands in one inbox shared by every project specialist</div>
+<div style="height: 22px; display: flex; justify-content: center"><span style="width: 2px; background: #B9C0CA"></span></div>
+<div style="padding: 14px 16px; border-radius: 10px; background: #FFFFFF; border: 1px solid #DDE1E7; font-size: 15px">Someone opens it and checks the PO by eye</div>
+<div style="height: 22px; display: flex; justify-content: center"><span style="width: 2px; background: #B9C0CA"></span></div>
+<div style="padding: 14px 16px; border-radius: 10px; background: #FFFFFF; border: 1px solid #DDE1E7; font-size: 15px">They retype the details into the system</div>
+</div>
+<div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px">
+<span style="padding: 6px 10px; border-radius: 999px; background: #F6E3D8; color: #7A2E0B; font-size: 13px; font-weight: 600">No checks</span>
+<span style="padding: 6px 10px; border-radius: 999px; background: #F6E3D8; color: #7A2E0B; font-size: 13px; font-weight: 600">No status for the vendor</span>
+<span style="padding: 6px 10px; border-radius: 999px; background: #F6E3D8; color: #7A2E0B; font-size: 13px; font-weight: 600">Manual retyping</span>
+</div>
+</div>
+
+<!-- After -->
+<div style="flex: 1 1 440px; min-width: 0; padding: 28px; border-radius: 16px; background: #EEF1F5; border: 2px solid #334155">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; color: #0F1720">After · self-service workflow</p>
+<div style="margin-top: 20px; display: flex; flex-direction: column; align-items: stretch">
+<div style="padding: 14px 16px; border-radius: 10px; background: #FFFFFF; border: 1px solid #C9D1DC; font-size: 15px">Contractor picks their PO and fills in a short form</div>
+<div style="height: 22px; display: flex; justify-content: center"><span style="width: 2px; background: #334155"></span></div>
+<div style="padding: 14px 16px; border-radius: 10px; background: #334155; color: #FFFFFF; font-size: 15px; font-weight: 600">7 automatic checks run. A failed check blocks it and says why</div>
+<div style="height: 22px; display: flex; justify-content: center"><span style="width: 2px; background: #334155"></span></div>
+<div style="padding: 14px 16px; border-radius: 10px; background: #FFFFFF; border: 1px solid #C9D1DC; font-size: 15px">The right specialist gets a task and an email</div>
+<div style="height: 22px; display: flex; justify-content: center"><span style="width: 2px; background: #334155"></span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<div style="flex: 1 1 180px; padding: 14px 16px; border-radius: 10px; background: #FFFFFF; border: 1px solid #C9D1DC; font-size: 15px"><b>Accept:</b> the invoice record is created automatically</div>
+<div style="flex: 1 1 180px; padding: 14px 16px; border-radius: 10px; background: #FFFFFF; border: 1px dashed #9A6B3F; font-size: 15px"><b>Return:</b> the reason goes back to the vendor</div>
+</div>
+</div>
+<div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px">
+<span style="padding: 6px 10px; border-radius: 999px; background: #DCE6F0; color: #1E3A5F; font-size: 13px; font-weight: 600">Checked before review</span>
+<span style="padding: 6px 10px; border-radius: 999px; background: #DCE6F0; color: #1E3A5F; font-size: 13px; font-weight: 600">Status at every step</span>
+<span style="padding: 6px 10px; border-radius: 999px; background: #DCE6F0; color: #1E3A5F; font-size: 13px; font-weight: 600">No retyping</span>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- RESULTS -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 64px 32px 32px">
+<p style="margin: 0 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #4A5565">RESULTS</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 32px">What it delivered</h2>
+<div style="margin-top: 28px; display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px">
+<div style="padding: 24px; border-radius: 16px; background: #FFFFFF; border: 1px solid #DDE1E7">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px">7</p>
+<p style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #4A5565">checks every invoice passes before a person reviews it</p>
+</div>
+<div style="padding: 24px; border-radius: 16px; background: #FFFFFF; border: 1px solid #DDE1E7">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px">4 roles</p>
+<p style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #4A5565">in one tracked flow, from contractor to final approver</p>
+</div>
+<div style="padding: 24px; border-radius: 16px; background: #FFFFFF; border: 1px solid #DDE1E7">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px">1 day</p>
+<p style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #4A5565">from stalled testing to written business sign-off</p>
+</div>
+<div style="padding: 24px; border-radius: 16px; background: #0F1720; color: #FFFFFF">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 40px">Every return</p>
+<p style="margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: #C9D1DC">now has a required reason in a tracked log, instead of an email thread</p>
+</div>
+</div>
+
+<div style="margin-top: 20px; padding: 24px 28px; border-radius: 16px; background: #FFFFFF; border: 1px solid #DDE1E7; display: flex; flex-wrap: wrap; gap: 20px">
+<p style="margin: 0; flex: 0 0 180px; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #4A5565">WHAT CARRIES OVER</p>
+<ul style="flex: 1 1 520px; min-width: 0; margin: 0; padding: 0 0 0 18px; font-size: 15px; line-height: 1.7; color: #333D4B">
+<li><b style="color: #0F1720">Purchase order and invoice controls:</b> how a PO, its line items and its invoices must agree before money moves.</li>
+<li><b style="color: #0F1720">Designing for vendors:</b> a process outside suppliers can follow without training or an email thread.</li>
+<li><b style="color: #0F1720">Testing with the business:</b> nothing went live until the people using it had run it and signed off.</li>
+</ul>
+</div>
+</section>
+
+<!-- TOGGLE -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 32px 32px 64px">
+<div style="padding: 28px; border-radius: 18px; background: #0F1720; color: #FFFFFF; display: flex; flex-wrap: wrap; gap: 20px; align-items: center; justify-content: space-between">
+<div style="flex: 1 1 420px; min-width: 0">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 22px">Want the technical detail?</p>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.6; color: #C9D1DC">My thinking process, the invoice lifecycle, the check logic, the data model and the test coverage.</p>
+</div>
+<button type="button" id="tech-toggle" aria-expanded="true" aria-controls="tech-detail" style="min-height: 48px; padding: 12px 22px; border-radius: 999px; border: 0; background: #FFFFFF; color: #0F1720; font-family: Inter, sans-serif; font-weight: 600; font-size: 15px; cursor: pointer">Hide technical detail</button>
+</div>
+</section>
+
+<!-- ============ LAYER 2: TECHNICAL DETAIL ============ -->
+<div id="tech-detail">
+<div>
+
+<!-- T1 THINKING PROCESS -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 0 32px 72px">
+<p style="margin: 0 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #4A5565">01 · MY THINKING PROCESS</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 32px; line-height: 1.15">Plan the whole thing, get sign-off, then build</h2>
+<p style="margin: 12px 0 0; max-width: 760px; font-size: 16px; line-height: 1.65; color: #333D4B">The request was one line: get invoices out of the inbox. These are the five steps I used to turn it into something buildable, with the question I asked at each one.</p>
+
+<div style="margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px">
+<div style="padding: 20px; border-radius: 14px; background: #FFFFFF; border: 1px solid #DDE1E7; display: flex; flex-direction: column; gap: 10px">
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #334155; color: #FFFFFF; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 14px">1</span>
+<p style="margin: 0; font-weight: 600; font-size: 16px">Understand the ask</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #4A5565; font-style: italic">"Who touches an invoice today, and what already exists that I can reuse?"</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #333D4B">Found a change-order form with the same PO-picking pattern, so I built on it.</p>
+</div>
+<div style="padding: 20px; border-radius: 14px; background: #FFFFFF; border: 1px solid #DDE1E7; display: flex; flex-direction: column; gap: 10px">
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #334155; color: #FFFFFF; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 14px">2</span>
+<p style="margin: 0; font-weight: 600; font-size: 16px">Plan from the user's side</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #4A5565; font-style: italic">"What does a contractor see and click, step by step?"</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #333D4B">Wrote the vendor's path and the reviewer's path before any build.</p>
+</div>
+<div style="padding: 20px; border-radius: 14px; background: #FFFFFF; border: 1px solid #DDE1E7; display: flex; flex-direction: column; gap: 10px">
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #334155; color: #FFFFFF; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 14px">3</span>
+<p style="margin: 0; font-weight: 600; font-size: 16px">Break it into pieces</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #4A5565; font-style: italic">"What's the smallest piece I can build and demo?"</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #333D4B">Form, checks, routing, accept, return. Each one demoed on Thursdays.</p>
+</div>
+<div style="padding: 20px; border-radius: 14px; background: #FFFFFF; border: 1px solid #DDE1E7; display: flex; flex-direction: column; gap: 10px">
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #334155; color: #FFFFFF; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 14px">4</span>
+<p style="margin: 0; font-weight: 600; font-size: 16px">Map the full lifecycle</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #4A5565; font-style: italic">"What states can an invoice be in, and who moves it?"</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #333D4B">Every status and transition, from the moment it's created to the end (section 02).</p>
+</div>
+<div style="padding: 20px; border-radius: 14px; background: #334155; color: #FFFFFF; display: flex; flex-direction: column; gap: 10px">
+<span style="display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%; background: #FFFFFF; color: #0F1720; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 14px">5</span>
+<p style="margin: 0; font-weight: 600; font-size: 16px">Mock up, then sign-off</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #DCE1E8; font-style: italic">"Does the business agree before I build anything?"</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.55; color: #F0F2F5">A flow diagram of every decision and check, signed off before development.</p>
+</div>
+</div>
+
+<figure style="margin: 40px 0 0; padding: 24px; border-radius: 18px; background: #FFFFFF; border: 1px solid #DDE1E7">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 20px">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px">My original design, signed off before build</p>
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.06em; color: #4A5565">THE REAL WORKING FILE · MIRO</p>
+</div>
+<div style="margin-top: 18px; overflow-x: auto; border-radius: 10px; border: 1px solid #DDE1E7">
+<img src="assets/img/tjene-invoice-workflow.webp" alt="Flowchart of the invoice submission process: the vendor creates a submission from a purchase order, the PO status and total are checked, the vendor fills in invoice details and attaches a document, then submits. The project specialist reviews and either accepts, which creates the invoice record, or returns it with a reason, after which the vendor resubmits or retires it. Yellow sticky notes record design decisions." style="display: block; width: 100%; min-width: 900px; height: auto">
+</div>
+<figcaption style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 16px 32px; font-size: 14px; line-height: 1.6; color: #333D4B">
+<span style="flex: 1 1 420px; min-width: 0"><b style="color: #0F1720">The yellow notes are my thinking at the time:</b> reuse an existing pattern, carry the currency over from the PO, and check the PO total against past invoices <i>plus</i> submissions still pending.</span>
+<span style="flex: 1 1 320px; min-width: 0"><b style="color: #0F1720">Shorthand:</b> PS = project specialist · CP = capital project · POLI = PO line item · COR = change order request · IS = invoice submission</span>
+</figcaption>
+</figure>
+</section>
+
+<!-- T2 LIFECYCLE -->
+<section style="background: #FFFFFF; border-top: 1px solid #DDE1E7; border-bottom: 1px solid #DDE1E7">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 32px">
+<p style="margin: 0 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #4A5565">02 · THE INVOICE LIFECYCLE</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 32px; line-height: 1.15">Every status an invoice can be in, and who moves it</h2>
+
+<div style="margin-top: 36px; overflow-x: auto">
+<div style="min-width: 1000px">
+<!-- main path -->
+<div style="display: flex; align-items: center">
+<div style="flex: none; width: 150px; padding: 16px; border-radius: 999px; border: 2px dashed #8A94A3; text-align: center; font-size: 14px; color: #4A5565">Vendor clicks<br>"Create"</div>
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 6px"><span style="font-size: 12px; color: #4A5565; text-align: center">4 checks on open</span><svg width="100%" height="12" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6h96" stroke="#334155" stroke-width="2.5" fill="none" vector-effect="non-scaling-stroke"></path><path d="M90 1l8 5-8 5" fill="#334155"></path></svg></div>
+<div style="flex: none; width: 150px; padding: 16px; border-radius: 12px; background: #F5F6F8; border: 2px solid #334155; text-align: center"><p style="margin: 0; font-weight: 600; font-size: 15px">Draft</p><p style="margin: 4px 0 0; font-size: 12px; color: #4A5565">vendor edits</p></div>
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 6px"><span style="font-size: 12px; color: #4A5565; text-align: center">submits · 3 more checks</span><svg width="100%" height="12" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6h96" stroke="#334155" stroke-width="2.5" fill="none" vector-effect="non-scaling-stroke"></path><path d="M90 1l8 5-8 5" fill="#334155"></path></svg></div>
+<div style="flex: none; width: 150px; padding: 16px; border-radius: 12px; background: #F5F6F8; border: 2px solid #334155; text-align: center"><p style="margin: 0; font-weight: 600; font-size: 15px">In review</p><p style="margin: 4px 0 0; font-size: 12px; color: #4A5565">locked for vendor</p></div>
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 6px"><span style="font-size: 12px; color: #4A5565; text-align: center">specialist accepts</span><svg width="100%" height="12" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6h96" stroke="#334155" stroke-width="2.5" fill="none" vector-effect="non-scaling-stroke"></path><path d="M90 1l8 5-8 5" fill="#334155"></path></svg></div>
+<div style="flex: none; width: 160px; padding: 16px; border-radius: 12px; background: #334155; color: #FFFFFF; text-align: center"><p style="margin: 0; font-weight: 600; font-size: 15px">Invoice created</p><p style="margin: 4px 0 0; font-size: 12px; color: #DCE1E8">details + files copied</p></div>
+<div style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 6px"><span style="font-size: 12px; color: #4A5565; text-align: center">endorse · approve</span><svg width="100%" height="12" viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6h96" stroke="#334155" stroke-width="2.5" fill="none" vector-effect="non-scaling-stroke"></path><path d="M90 1l8 5-8 5" fill="#334155"></path></svg></div>
+<div style="flex: none; width: 150px; padding: 16px; border-radius: 12px; background: #0F1720; color: #FFFFFF; text-align: center"><p style="margin: 0; font-weight: 600; font-size: 15px">Ready for payment</p><p style="margin: 4px 0 0; font-size: 12px; color: #C9D1DC">vendor notified</p></div>
+</div>
+<!-- return loop -->
+<div style="margin-top: 28px; margin-left: 190px; width: 560px; padding: 18px 20px; border-radius: 14px; border: 2px dashed #9A6B3F; background: #FBF6F1">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #7A4F28">RETURN LOOP</p>
+<div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-size: 14px; color: #333D4B">
+<span style="padding: 8px 12px; border-radius: 8px; background: #FFFFFF; border: 1px solid #E2CDB8">Specialist returns it</span>
+<span aria-hidden="true">→</span>
+<span style="padding: 8px 12px; border-radius: 8px; background: #FFFFFF; border: 1px solid #E2CDB8">Reason required, logged, emailed</span>
+<span aria-hidden="true">→</span>
+<span style="padding: 8px 12px; border-radius: 8px; background: #FFFFFF; border: 1px solid #E2CDB8">Revision in progress</span>
+<span aria-hidden="true">→</span>
+<span style="padding: 8px 12px; border-radius: 8px; background: #FFFFFF; border: 1px solid #E2CDB8">Vendor resubmits or withdraws</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- T3 CHECK LOGIC -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 72px 32px">
+<p style="margin: 0 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #4A5565">03 · THE CHECK LOGIC</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 32px; line-height: 1.15">Seven rules, written as logic</h2>
+<p style="margin: 12px 0 0; max-width: 760px; font-size: 16px; line-height: 1.65; color: #333D4B">If any rule is true, the vendor is stopped and shown a plain message. The amount rule is the key control: an invoice can't push a PO past its approved total.</p>
+
+<div style="margin-top: 28px; overflow-x: auto; border-radius: 14px; border: 1px solid #DDE1E7; background: #FFFFFF">
+<table style="width: 100%; min-width: 860px; border-collapse: collapse; font-size: 14px">
+<thead>
+<tr style="background: #0F1720; color: #FFFFFF; text-align: left">
+<th scope="col" style="padding: 14px 16px; font-weight: 600">Check</th>
+<th scope="col" style="padding: 14px 16px; font-weight: 600">Runs when</th>
+<th scope="col" style="padding: 14px 16px; font-weight: 600">Blocks if</th>
+<th scope="col" style="padding: 14px 16px; font-weight: 600">Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-top: 1px solid #DDE1E7"><td style="padding: 14px 16px; font-weight: 600">No PO selected</td><td style="padding: 14px 16px; color: #4A5565">Form opens</td><td style="padding: 14px 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px">selected_PO = none</td><td style="padding: 14px 16px; color: #333D4B">Every invoice must belong to one order</td></tr>
+<tr style="border-top: 1px solid #DDE1E7; background: #F9FAFB"><td style="padding: 14px 16px; font-weight: 600">PO not active</td><td style="padding: 14px 16px; color: #4A5565">Form opens</td><td style="padding: 14px 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px">PO.status ∈ {Draft, Completed}</td><td style="padding: 14px 16px; color: #333D4B">Unapproved or closed orders can't be billed</td></tr>
+<tr style="border-top: 1px solid #DDE1E7; background: #EEF1F5"><td style="padding: 14px 16px; font-weight: 700">PO total exceeded</td><td style="padding: 14px 16px; color: #4A5565">Opens and submit</td><td style="padding: 14px 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 500">Σ invoiced + Σ pending &gt; PO.line_item_total</td><td style="padding: 14px 16px; color: #333D4B">Stops billing past the approved amount, even with other invoices still waiting</td></tr>
+<tr style="border-top: 1px solid #DDE1E7; background: #F9FAFB"><td style="padding: 14px 16px; font-weight: 600">Different program</td><td style="padding: 14px 16px; color: #4A5565">Form opens</td><td style="padding: 14px 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px">project.type = Retail program</td><td style="padding: 14px 16px; color: #333D4B">Sends those vendors to their own Canadian or US invoice team</td></tr>
+<tr style="border-top: 1px solid #DDE1E7"><td style="padding: 14px 16px; font-weight: 600">No document</td><td style="padding: 14px 16px; color: #4A5565">Submit</td><td style="padding: 14px 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px">count(attachments) = 0</td><td style="padding: 14px 16px; color: #333D4B">Every invoice needs its supporting file</td></tr>
+<tr style="border-top: 1px solid #DDE1E7; background: #F9FAFB"><td style="padding: 14px 16px; font-weight: 600">Number too long</td><td style="padding: 14px 16px; color: #4A5565">Save</td><td style="padding: 14px 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px">length(invoice_no) &gt; 20</td><td style="padding: 14px 16px; color: #333D4B">Keeps it compatible with downstream systems</td></tr>
+<tr style="border-top: 1px solid #DDE1E7"><td style="padding: 14px 16px; font-weight: 600">Duplicate number</td><td style="padding: 14px 16px; color: #4A5565">Save</td><td style="padding: 14px 16px; font-family: 'JetBrains Mono', monospace; font-size: 13px">invoice_no ∈ vendor.past_invoices</td><td style="padding: 14px 16px; color: #333D4B">Stops the same invoice being paid twice</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- T4 DATA MODEL -->
+<section style="background: #FFFFFF; border-top: 1px solid #DDE1E7; border-bottom: 1px solid #DDE1E7">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 32px">
+<p style="margin: 0 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #4A5565">04 · THE DATA MODEL</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 32px; line-height: 1.15">One new record that connects the project, the order and the invoice</h2>
+
+<div style="margin-top: 36px; overflow-x: auto">
+<div style="min-width: 980px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; align-items: center">
+<div style="flex: none; width: 170px; padding: 16px; border-radius: 12px; background: #F5F6F8; border: 1.5px solid #B9C0CA; text-align: center"><p style="margin: 0; font-weight: 600">Capital project</p><p style="margin: 4px 0 0; font-size: 12px; color: #4A5565">a branch build or reno</p></div>
+<div style="flex: 1; text-align: center; font-size: 12px; color: #4A5565; border-bottom: 2px solid #8A94A3; padding-bottom: 4px; margin: 0 6px">has many</div>
+<div style="flex: none; width: 170px; padding: 16px; border-radius: 12px; background: #F5F6F8; border: 1.5px solid #B9C0CA; text-align: center"><p style="margin: 0; font-weight: 600">Purchase order</p><p style="margin: 4px 0 0; font-size: 12px; color: #4A5565">status · line items · currency</p></div>
+<div style="flex: 1; text-align: center; font-size: 12px; color: #4A5565; border-bottom: 2px solid #334155; padding-bottom: 4px; margin: 0 6px">invoiced through</div>
+<div style="flex: none; width: 210px; padding: 18px; border-radius: 12px; background: #334155; color: #FFFFFF; text-align: center"><p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 0.08em; color: #C9D1DC">NEW · I BUILT THIS</p><p style="margin: 4px 0 0; font-weight: 700; font-size: 16px">Invoice submission</p><p style="margin: 4px 0 0; font-size: 12px; color: #DCE1E8">number · date · amount · status</p></div>
+<div style="flex: 1; text-align: center; font-size: 12px; color: #4A5565; border-bottom: 2px solid #334155; padding-bottom: 4px; margin: 0 6px">on accept, creates</div>
+<div style="flex: none; width: 170px; padding: 16px; border-radius: 12px; background: #F5F6F8; border: 1.5px solid #B9C0CA; text-align: center"><p style="margin: 0; font-weight: 600">Invoice</p><p style="margin: 4px 0 0; font-size: 12px; color: #4A5565">existing payment record</p></div>
+</div>
+<div style="display: flex; gap: 14px; margin-left: 400px">
+<div style="width: 170px; padding: 14px; border-radius: 12px; background: #FFFFFF; border: 1.5px dashed #334155; text-align: center"><p style="margin: 0; font-weight: 600; font-size: 14px">Documents</p><p style="margin: 4px 0 0; font-size: 12px; color: #4A5565">move to the invoice</p></div>
+<div style="width: 170px; padding: 14px; border-radius: 12px; background: #FFFFFF; border: 1.5px dashed #334155; text-align: center"><p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 10px; color: #4A5565">NEW</p><p style="margin: 2px 0 0; font-weight: 600; font-size: 14px">Return record</p><p style="margin: 4px 0 0; font-size: 12px; color: #4A5565">reason + rejection log</p></div>
+<div style="width: 170px; padding: 14px; border-radius: 12px; background: #FFFFFF; border: 1.5px dashed #334155; text-align: center"><p style="margin: 0; font-weight: 600; font-size: 14px">Vendor + specialist</p><p style="margin: 4px 0 0; font-size: 12px; color: #4A5565">who submits, who reviews</p></div>
+</div>
+</div>
+</div>
+
+<div style="margin-top: 40px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+<p style="margin: 0 12px 0 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: 0.08em; color: #4A5565">SHIPPED TO PRODUCTION</p>
+<span style="padding: 8px 12px; border-radius: 8px; background: #F5F6F8; font-size: 14px"><b>27</b> automated <abbr title="Workflow: a set of steps the system runs on its own, like checking a rule or sending an email">workflows</abbr></span>
+<span style="padding: 8px 12px; border-radius: 8px; background: #F5F6F8; font-size: 14px"><b>5</b> forms built or changed</span>
+<span style="padding: 8px 12px; border-radius: 8px; background: #F5F6F8; font-size: 14px"><b>7</b> reports and lists</span>
+<span style="padding: 8px 12px; border-radius: 8px; background: #F5F6F8; font-size: 14px"><b>11</b> security groups</span>
+<span style="padding: 8px 12px; border-radius: 8px; background: #F5F6F8; font-size: 14px"><b>4</b> email templates</span>
+<span style="padding: 8px 12px; border-radius: 8px; background: #F5F6F8; font-size: 14px"><b>77</b> pieces in total</span>
+</div>
+</div>
+</section>
+
+<!-- T5 TESTING -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 72px 32px">
+<p style="margin: 0 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #4A5565">05 · TEST COVERAGE</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 32px; line-height: 1.15">A 65-step <abbr title="User acceptance testing: the business's own users try the system before it goes live">UAT</abbr> script, every role and every path</h2>
+<p style="margin: 12px 0 0; max-width: 760px; font-size: 16px; line-height: 1.65; color: #333D4B">I gave testers ready-made accounts and real-looking orders for each case. When the test environment kept failing, I moved the script to a faster copy of production, and sign-off came the same day.</p>
+
+<div style="margin-top: 28px; overflow-x: auto; border-radius: 14px; border: 1px solid #DDE1E7; background: #FFFFFF">
+<table style="width: 100%; min-width: 860px; border-collapse: collapse; font-size: 14px; text-align: center">
+<thead>
+<tr style="background: #F5F6F8">
+<th scope="col" style="padding: 14px 16px; text-align: left; font-weight: 600">Role</th>
+<th scope="col" style="padding: 14px 10px; font-weight: 600">Blocked by a check</th>
+<th scope="col" style="padding: 14px 10px; font-weight: 600">Submit</th>
+<th scope="col" style="padding: 14px 10px; font-weight: 600">Accept</th>
+<th scope="col" style="padding: 14px 10px; font-weight: 600">Return</th>
+<th scope="col" style="padding: 14px 10px; font-weight: 600">Resubmit</th>
+<th scope="col" style="padding: 14px 10px; font-weight: 600">Endorse or reject</th>
+<th scope="col" style="padding: 14px 10px; font-weight: 600">Approve</th>
+<th scope="col" style="padding: 14px 10px; font-weight: 600">Cancel</th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-top: 1px solid #DDE1E7"><th scope="row" style="padding: 14px 16px; text-align: left; font-weight: 600">Vendor · Canada</th><td><span role="img" aria-label="tested" style="display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #334155"></span></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+<tr style="border-top: 1px solid #DDE1E7"><th scope="row" style="padding: 14px 16px; text-align: left; font-weight: 600">Vendor · US</th><td><span role="img" aria-label="tested" style="display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #334155"></span></td><td><span role="img" aria-label="tested" style="display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #334155"></span></td><td></td><td></td><td><span role="img" aria-label="tested" style="display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #334155"></span></td><td></td><td></td><td></td></tr>
+<tr style="border-top: 1px solid #DDE1E7"><th scope="row" style="padding: 14px 16px; text-align: left; font-weight: 600">Project specialist</th><td></td><td></td><td><span role="img" aria-label="tested" style="display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #334155"></span></td><td><span role="img" aria-label="tested" style="display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #334155"></span></td><td></td><td></td><td></td><td><span role="img" aria-label="tested" style="display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #334155"></span></td></tr>
+<tr style="border-top: 1px solid #DDE1E7"><th scope="row" style="padding: 14px 16px; text-align: left; font-weight: 600">Project manager</th><td></td><td></td><td></td><td></td><td></td><td><span role="img" aria-label="tested" style="display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #334155"></span></td><td></td><td></td></tr>
+<tr style="border-top: 1px solid #DDE1E7"><th scope="row" style="padding: 14px 16px; text-align: left; font-weight: 600">Approver</th><td></td><td></td><td></td><td></td><td></td><td></td><td><span role="img" aria-label="tested" style="display: inline-block; width: 14px; height: 14px; border-radius: 50%; background: #334155"></span></td><td></td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<!-- T6 ESTIMATED IMPACT -->
+<section style="background: #FFFFFF; border-top: 1px solid #DDE1E7; border-bottom: 1px solid #DDE1E7">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 32px">
+<p style="margin: 0 0 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #4A5565">06 · ESTIMATED IMPACT (NOT MEASURED)</p>
+<h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 32px; line-height: 1.15">About 3 to 5 hours a week back for the team</h2>
+<p style="margin: 12px 0 0; max-width: 760px; font-size: 16px; line-height: 1.65; color: #333D4B">Nobody timed the inbox before the change, so this is a back-of-the-envelope estimate with every assumption shown. Change any input and the answer moves with it.</p>
+
+<div style="margin-top: 28px; padding: 22px 24px; border-radius: 14px; background: #0F1720; color: #FFFFFF; font-family: 'JetBrains Mono', monospace; font-size: 15px; line-height: 1.7; overflow-x: auto">
+hours saved per week = invoices per month × (minutes saved per invoice + revision rate × minutes per revision) ÷ 60 ÷ 4.3
+</div>
+
+<div style="margin-top: 20px; display: flex; flex-wrap: wrap; gap: 20px">
+<div style="flex: 1 1 520px; min-width: 0; overflow-x: auto; border-radius: 14px; border: 1px solid #DDE1E7">
+<table style="width: 100%; min-width: 520px; border-collapse: collapse; font-size: 14px">
+<thead><tr style="background: #F5F6F8; text-align: left"><th scope="col" style="padding: 12px 16px; font-weight: 600">Input</th><th scope="col" style="padding: 12px 16px; font-weight: 600">Value</th><th scope="col" style="padding: 12px 16px; font-weight: 600">Basis</th></tr></thead>
+<tbody>
+<tr style="border-top: 1px solid #DDE1E7"><td style="padding: 12px 16px">Invoices per month</td><td style="padding: 12px 16px; font-weight: 600">50 – 100</td><td style="padding: 12px 16px; color: #4A5565">My recollection of the inbox</td></tr>
+<tr style="border-top: 1px solid #DDE1E7"><td style="padding: 12px 16px">Minutes saved per invoice</td><td style="padding: 12px 16px; font-weight: 600">10</td><td style="padding: 12px 16px; color: #4A5565">Assumed: triage, PO check by eye, retyping</td></tr>
+<tr style="border-top: 1px solid #DDE1E7"><td style="padding: 12px 16px">Invoices needing a revision</td><td style="padding: 12px 16px; font-weight: 600">18%</td><td style="padding: 12px 16px; color: #4A5565">Within the 9–22% industry exception range (Ardent Partners, 2025)</td></tr>
+<tr style="border-top: 1px solid #DDE1E7"><td style="padding: 12px 16px">Minutes per email revision loop</td><td style="padding: 12px 16px; font-weight: 600">20</td><td style="padding: 12px 16px; color: #4A5565">Assumed: several back-and-forth emails</td></tr>
+</tbody>
+</table>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="padding: 20px; border-radius: 14px; background: #F5F6F8; border: 1px solid #DDE1E7">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #4A5565">LOW · 50 INVOICES</p>
+<p style="margin: 6px 0 0; font-size: 14px; line-height: 1.6; color: #333D4B">50 × (10 + 0.18 × 20) = 680 min a month</p>
+<p style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px">≈ 11 h a month · 2.6 h a week</p>
+</div>
+<div style="padding: 20px; border-radius: 14px; background: #334155; color: #FFFFFF">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.08em; color: #C9D1DC">HIGH · 100 INVOICES</p>
+<p style="margin: 6px 0 0; font-size: 14px; line-height: 1.6; color: #E4E8EE">100 × (10 + 0.18 × 20) = 1,360 min a month</p>
+<p style="margin: 4px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 24px">≈ 23 h a month · 5.3 h a week</p>
+</div>
+</div>
+</div>
+<p style="margin: 16px 0 0; font-size: 13px; line-height: 1.6; color: #4A5565">Not counted: faster status answers for vendors, and over-billing the checks now stop outright.</p>
+</div>
+</section>
+
+</div>
+</div>
+
+<!-- TOOLS + NOTE -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 0 32px 64px; display: flex; flex-direction: column; gap: 16px">
+<div style="padding: 28px; border-radius: 18px; background: #FFFFFF; border: 1px solid #DDE1E7; display: flex; flex-wrap: wrap; gap: 20px; align-items: center">
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: 0.08em; color: #4A5565; flex: none">TOOLS</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 14px; font-weight: 500">
+<span style="padding: 8px 12px; border-radius: 8px; background: #F5F6F8">IBM TRIRIGA</span>
+<span style="padding: 8px 12px; border-radius: 8px; background: #F5F6F8">Workflow Builder</span>
+<span style="padding: 8px 12px; border-radius: 8px; background: #F5F6F8">Form Builder</span>
+<span style="padding: 8px 12px; border-radius: 8px; background: #F5F6F8">Data Modeler</span>
+<span style="padding: 8px 12px; border-radius: 8px; background: #F5F6F8">Query Builder</span>
+<span style="padding: 8px 12px; border-radius: 8px; background: #F5F6F8">Role-based security</span>
+<span style="padding: 8px 12px; border-radius: 8px; background: #F5F6F8">Lucidspark</span>
+<span style="padding: 8px 12px; border-radius: 8px; background: #F5F6F8">Excel test scripts</span>
+</div>
+</div>
+<p style="margin: 0; font-size: 13px; line-height: 1.6; color: #4A5565">Diagrams are redrawn from my working files. Client staff, vendors, PO numbers and internal system names are left out.</p>
+</section>
+
+<!-- NEXT / PREV -->
+<section style="border-top: 1px solid #DDE1E7; background: #FFFFFF">
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 32px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: center">
+<div>
+<p style="margin: 0; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #4A5565">WHERE IT STARTED</p>
+<p style="margin: 6px 0 0; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; color: #6B7482">B.E. Mechanical &amp; Automation Engineering</p>
+</div>
+<a href="rbc.html" style="display: flex; align-items: center; gap: 12px; padding: 16px 22px; border-radius: 999px; background: #0F1720; color: #FFFFFF; font-weight: 600; font-size: 15px">
+Latest stop: RBC case study
+<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h12M10 4l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></a>
+</div>
+</section>
+
+</div>
+<script src="assets/js/case-study.js"></script>
+</body>
+</html>
