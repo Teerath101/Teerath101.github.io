@@ -33,6 +33,6 @@ Plain HTML, CSS and JavaScript. No build step needed.
 
 ## To do
 
-- Add `Teerath-Sondh-Resume.pdf` to the repository root.
+- Add `Teerath-Sondh-Resume.pdf` to the repository root, then switch the "Résumé · Coming soon" button and the LinkedIn nav link back to it.
 - Wolseley and TD Securities case studies.
 - Live Power BI dashboard (TD Securities project).
